@@ -67,11 +67,11 @@ En nuestro caso, para cumplir con los requerimientos del SATI, el gateway debe c
 
 A continuación se detalla diferentes opciones de Gateway con las que se podría contar para este caso:
 
-Marca / Modelo | Conectividad | Resistencia (IP) | Alimentación | Aplicación Recomendada
+Marca / Modelo | Conectividad | Resistencia (IP) | Alimentación 
 -- | -- | -- | -- | --
-Kerlink iStation | LoRaWAN / 4G | IP67 (Total) | PoE / 12V DC | Redes municipales grandes.
-Milesight UG67 | LoRaWAN / WiFi | IP67 | Solar / PoE | Monitoreo de cuencas extensas.
-Teltonika TRB140 | 4G / Ethernet | IP30 (Requiere caja) | 9-30V DC | Puntos individuales (Solo nivel).
-Davis EnviroMonitor | Celular / Propietario | IP65 | Solar Integrada | Uso agrícola y pluviometría.
-RockREMOTE | Satelital (Iridium) | IP68 | 10-30V DC | Alta montaña sin señal celular.
+Kerlink iStation | LoRaWAN / 4G | IP67 (Total) | PoE / 12V DC 
+Milesight UG67 | LoRaWAN / WiFi | IP67 | Solar / PoE 
+Teltonika TRB140 | 4G / Ethernet | IP30 (Requiere caja) | 9-30V DC 
+Davis EnviroMonitor | Celular / Propietario | IP65 | Solar Integrada
+RockREMOTE | Satelital (Iridium) | IP68 | 10-30V DC
 
