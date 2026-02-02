@@ -31,13 +31,47 @@
 
 ## Definición de frecuencia de muestreo
 
+Contar con un información periódica y precisa nos permite tomar decisiones acertadas en su justo momento.
 
+Sensor | Necesidad de lectura | Frecuencia de Muestreo | Justificación
+-- | -- | -- | --
+Nivel de Agua (Ultrasonido) | Detectar cambios rápidos en el cauce así desencadenar alertas visuales (Amarillo, Naranja, Rojo). | Cada 1 a 5 minutos | Las crecientes súbitas ocurren en tiempos muy cortos por lo tanto es necesario un monitoreo continuo.
+Lluvia (Pluviómetro) | Predecir crecientes súbitas mediante el monitoreo de la precipitación acumulada. | Basado en eventos (Tiempo de lluvia) | El sensor debe activarse cada vez que detecte lluvia para medir intensidad de la precipitación, el consumo de energía solo ocurre en momentos de precipitación.
+Miras Limnimétricas | Validación manual y visual del nivel del agua por parte de los habitantes para evitar falsas alertas. | Por evento | La población se convierten en sensores humanos, así corroborar la información digital.
+Batería | Garantizar la operatividad de los dispositivos. | Cada 60 minutos | El consumo de energía es progresivo, por esta razón la lectura es horaria.
+Estado de Conexión | Asegurar que los datos lleguen de forma inalámbrica a sus HUB centrales. | Cada paquete de datos liberado | Es crítico la sincronización con el SATI y la disponibilidad de la información en tiempo real.
 
-
-Se espera que en este aparte se presente un análisis de las necesidades de información del sistema IoT y la definición de la frecuencia de muestreo para cada uno de los sensores y el tiempo para el envío de los datos a la aplicación.
 
 ## Definición de actuadores
-Esta sección debe presentar un análisis comparativo de los posibles actuadores disponibles en el mercado para la intervención en el sistema de IoT y elegir el que consideran más adecuado para la solución que están proponiendo. 
+
+Analizando el caso consideramos que podriamos contar con 3 tipos de actuadores.
+
+Tipo de Actuador | Objetivo Principal | Ventajas | Desventajas | Escenario Ideal
+-- | -- | -- | -- | --
+Sonoro / Visual | Alerta inmediata en sitio | no requiere internet; óptima para alertar a gran parte de la población. | Alcance limitado por geografía del lugar. | Alerta Roja: Evacuación inmediata.
+Digital (SMS/App) | Información detallada y masiva. | Permite enviar instrucciones  y rutas de evacuación. | Depende de la red celular (se cae en fuertes tormentas). | Alerta Amarilla: Prevención y seguimiento.
+
+Acontinuación se detalla las especificaciones de los dispositivos, que podrian implementarse.
+
+Dispositivo | Alcance ó Capacidad | Alimentación | Nivel de Ruido / Señal | Característica especial (Resistencia)
+-- | -- | -- | -- | --
+Sirena Electrónica | 500m a 2km (según potencia) | 12V DC (Solar) / 110V AC | 110 - 140 dB | IP66 (Alta resistencia)
+Altavoz IP | 100m - 300m (Mensaje de voz) | PoE / 12V DC | 95 - 110 dB | IP65 (Exterior protegido)
+Baliza LED | Visual (Línea de visión) | 12V DC / 24V DC | N/A (Alta lumínica) | IP67 (Sumergible/Lluvia)
+Módulo GSM/IoT | Global (donde hay señal) | Batería Litio / Solar | Señal Digital | IP65 (Caja de conexión estanca)
+
 
 ## Definición de gateway: 
-Esta sección debe presentar un análisis comparativo de los posibles gateways disponibles en el mercado para la mediación en la comunicación de los dispositivos de borde e Internet; recuerde que adicional a la labor de comunicaciones; otro criterio para la selección de este dispositivo puede ser el definir si este va a realizar operaciones adicionales como el preprocesamiento o cifrado de datos, entre otros. 
+
+En nuestro caso, para cumplir con los requerimientos del SATI, el gateway debe contar con una conectividad LoRaWAN y 4G/LTE, así aseguramos la transmisión de la información en zonas montañosas, también debemos prever su funcionamiento ante fallas de red. Debe contar con las funcionalidades de Computación de borde (Edge Computing) para el preprocesamiento de datos y la activación de actuadores en condiciones adversas. Un factor clave es la protección que tenga ante las condiciones climáticas adversas donde trabajará el equipo. "certificación IP67" y por último contar con una muy buena eficiencia energética, con buena autonomía para el trabajo con paneles solares.
+
+A continuación se detalla diferentes opciones de Gateway con las que se podría contar para este caso:
+
+Marca / Modelo | Conectividad | Resistencia (IP) | Alimentación | Aplicación Recomendada
+-- | -- | -- | -- | --
+Kerlink iStation | LoRaWAN / 4G | IP67 (Total) | PoE / 12V DC | Redes municipales grandes.
+Milesight UG67 | LoRaWAN / WiFi | IP67 | Solar / PoE | Monitoreo de cuencas extensas.
+Teltonika TRB140 | 4G / Ethernet | IP30 (Requiere caja) | 9-30V DC | Puntos individuales (Solo nivel).
+Davis EnviroMonitor | Celular / Propietario | IP65 | Solar Integrada | Uso agrícola y pluviometría.
+RockREMOTE | Satelital (Iridium) | IP68 | 10-30V DC | Alta montaña sin señal celular.
+
