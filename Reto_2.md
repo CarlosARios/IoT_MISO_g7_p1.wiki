@@ -68,7 +68,7 @@ En nuestro caso, para cumplir con los requerimientos del SATI, el gateway debe c
 A continuación se detalla diferentes opciones de Gateway con las que se podría contar para este caso:
 
 Marca / Modelo | Conectividad | Resistencia (IP) | Alimentación 
--- | -- | -- | -- | --
+-- | -- | -- | --
 Kerlink iStation | LoRaWAN / 4G | IP67 (Total) | PoE / 12V DC 
 Milesight UG67 | LoRaWAN / WiFi | IP67 | Solar / PoE 
 Teltonika TRB140 | 4G / Ethernet | IP30 (Requiere caja) | 9-30V DC 
