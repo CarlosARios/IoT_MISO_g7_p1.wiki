@@ -1,6 +1,6 @@
-# 📘 Reflexión sobre Inserción y Consulta en PostgreSQL vs TimescaleDB
+# Inserción y Consulta en PostgreSQL vs TimescaleDB
 
-## 1. Inserción de datos (generate_data)
+## Inserción de datos (generate_data)
 
 Durante la ejecución del comando:
 
@@ -10,7 +10,7 @@ python manage.py generate_data
 
 en ambas máquinas, se observó:
 
-- **PostgreSQL:** insertó 500.000 registros en ~20 minutos.  
+- **PostgreSQL:** insertó 500.000 registros en ~30 minutos.  
 - **TimescaleDB:** insertó los mismos datos en ~1 hora y 40 minutos.  
   - Los primeros 100k fueron rápidos.  
   - A partir de ahí, la velocidad disminuyó progresivamente.  
@@ -34,12 +34,12 @@ El comando `generate_data` **no simula un flujo continuo de IoT**, sino una carg
   - mantenimiento de metadatos de series de tiempo,  
   - planificación interna optimizada para **eventos continuos**, no para lotes enormes.
 
-📌 **Resultado:**  
+ **Resultado:**  
 TimescaleDB recibe más “trabajo extra” durante un batch grande, por eso se vuelve progresivamente más lenta. PostgreSQL, al no tener esa sobrecarga, mantiene un rendimiento más estable.
 
 ---
 
-## 2. Consulta de datos (JMeter)
+## Consulta de datos (JMeter)
 
 En las pruebas de consulta con JMeter:
 
@@ -48,7 +48,7 @@ En las pruebas de consulta con JMeter:
 
 Una diferencia muy amplia.
 
-### 🔍 ¿Por qué TimescaleDB consulta más rápido?
+### ¿Por qué TimescaleDB consulta más rápido?
 
 Aquí sí se ve la optimización natural de TimescaleDB para **series de tiempo**:
 
@@ -63,22 +63,18 @@ En cambio, PostgreSQL:
 - Consulta la tabla completa o grandes partes de ella,  
 - No tiene el particionamiento temporal transparente que ofrece TimescaleDB.
 
-📌 **Resultado:**  
+**Resultado:**  
 TimescaleDB entrega respuestas más rápidas en queries típicas de IoT, donde se consulta por tiempo.
 
 ---
 
-## 3. Conclusión General
+## Conclusión General
 
-### ✔ Inserción de datos — **Gana PostgreSQL**
+### Inserción de datos — **PostgreSQL es mejor**
 Porque el escenario es un **batch masivo**, y PostgreSQL maneja mejor este patrón.  
 TimescaleDB, diseñado para **streaming** y datos continuos, incurre en sobrecostos administrativos que afectan su rendimiento en lotes grandes.
 
-### ✔ Consulta de datos — **Gana TimescaleDB**
+### Consulta de datos — **TimescaleDB es mejor**
 Porque sus estructuras internas (hypertables + particiones temporales) optimizan fuertemente las **consultas basadas en tiempo**, típicas en sistemas IoT.
 
 ---
-
-## 4. Resumen en una frase
-
-> **PostgreSQL es mejor para cargas batch masivas; TimescaleDB es mejor para consultas y cargas continuas tipo stream.**
