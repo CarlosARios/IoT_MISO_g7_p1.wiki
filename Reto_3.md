@@ -16,7 +16,7 @@ en ambas máquinas, se observó:
   - A partir de ahí, la velocidad disminuyó progresivamente.  
   - Los últimos 100k fueron los más lentos.
 
-### 🔍 ¿Por qué PostgreSQL fue más rápido?
+### ¿Por qué PostgreSQL fue más rápido?
 
 La razón está en el **tipo de carga** y los conceptos de **batch vs stream** explicados en la clase:
 
