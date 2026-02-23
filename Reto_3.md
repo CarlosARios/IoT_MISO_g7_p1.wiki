@@ -66,8 +66,6 @@ En cambio, PostgreSQL:
 **Resultado:**  
 TimescaleDB entrega respuestas más rápidas en queries típicas de IoT, donde se consulta por tiempo.
 
----
-
 ## Conclusión General
 
 ### Inserción de datos — **PostgreSQL es mejor**
@@ -76,5 +74,3 @@ TimescaleDB, diseñado para **streaming** y datos continuos, incurre en sobrecos
 
 ### Consulta de datos — **TimescaleDB es mejor**
 Porque sus estructuras internas (hypertables + particiones temporales) optimizan fuertemente las **consultas basadas en tiempo**, típicas en sistemas IoT.
-
----
