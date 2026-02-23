@@ -37,8 +37,6 @@ El comando `generate_data` **no simula un flujo continuo de IoT**, sino una carg
  **Resultado:**  
 TimescaleDB recibe más “trabajo extra” durante un batch grande, por eso se vuelve progresivamente más lenta. PostgreSQL, al no tener esa sobrecarga, mantiene un rendimiento más estable.
 
----
-
 ## Consulta de datos (JMeter)
 
 En las pruebas de consulta con JMeter:
