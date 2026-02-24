@@ -84,6 +84,30 @@ Se implementaron los siguientes endpoints en ambas aplicaciones (PostgreSQL y Ti
 
 Estas funciones permiten medir el rendimiento en escenarios de consulta masiva y consulta en tiempo real, facilitando la comparación entre ambos motores.
 
+## Fragmentos de código de las nuevas funciones
+
+### PostgreSQL
+- **Stream:** Obtiene el dato más reciente.
+```python
+last_data = Data.objects.latest('time')
+```
+- **Batch:** Obtiene un lote de datos en un rango de tiempo, limitado.
+```python
+batch = Data.objects.filter(time__gte=start, time__lte=end)[:limit]
+```
+
+### TimescaleDB
+- **Stream:** Obtiene el dato más reciente.
+```python
+last_data = Data.objects.order_by('-time').first()
+```
+- **Batch:** Obtiene un lote de datos en un rango de tiempo, limitado.
+```python
+batch = Data.objects.filter(time__gte=int(start), time__lte=int(end))[:limit]
+```
+
+Estos fragmentos muestran la lógica principal de los endpoints para consulta stream y batch, diferenciando entre PostgreSQL y TimescaleDB. El endpoint stream busca el dato más reciente, mientras que el batch filtra por rango de tiempo y aplica un límite.
+
 ## Funciones Añadidas y Resultados por Ver
 
 ### Endpoints implementados
@@ -121,3 +145,92 @@ Se añadieron dos endpoints en ambas aplicaciones (PostgreSQL y TimescaleDB):
 - **TimescaleDB** debería sobresalir en consultas por tiempo (batch), mostrando latencias mucho menores.
 - **PostgreSQL** podría ser más rápido en inserciones masivas, pero menos eficiente en consultas de series de tiempo.
 - En consultas tipo stream (último dato), ambos motores deberían comportarse de manera similar, salvo que la tabla sea extremadamente grande.
+
+## Conclusión General
+
+### Inserción de datos — **PostgreSQL es mejor**
+Porque el escenario es un **batch masivo**, y PostgreSQL maneja mejor este patrón.  
+TimescaleDB, diseñado para **streaming** y datos continuos, incurre en sobrecostos administrativos que afectan su rendimiento en lotes grandes.
+
+### Consulta de datos — **TimescaleDB es mejor**
+Porque sus estructuras internas (hypertables + particiones temporales) optimizan fuertemente las **consultas basadas en tiempo**, típicas en sistemas IoT.
+
+# Funciones nuevas añadidas
+
+Se implementaron los siguientes endpoints en ambas aplicaciones (PostgreSQL y TimescaleDB):
+
+- **/data/stream/**: Devuelve el dato más reciente registrado (consulta tipo stream).
+- **/data/batch/?start=...&end=...&limit=...**: Devuelve un lote de datos en un rango de tiempo, con límite configurable (consulta tipo batch).
+
+Estas funciones permiten medir el rendimiento en escenarios de consulta masiva y consulta en tiempo real, facilitando la comparación entre ambos motores.
+
+## Fragmentos de código de las nuevas funciones
+
+### PostgreSQL
+- **Stream:** Obtiene el dato más reciente.
+```python
+last_data = Data.objects.latest('time')
+```
+- **Batch:** Obtiene un lote de datos en un rango de tiempo, limitado.
+```python
+batch = Data.objects.filter(time__gte=start, time__lte=end)[:limit]
+```
+
+### TimescaleDB
+- **Stream:** Obtiene el dato más reciente.
+```python
+last_data = Data.objects.order_by('-time').first()
+```
+- **Batch:** Obtiene un lote de datos en un rango de tiempo, limitado.
+```python
+batch = Data.objects.filter(time__gte=int(start), time__lte=int(end))[:limit]
+```
+
+Estos fragmentos muestran la lógica principal de los endpoints para consulta stream y batch, diferenciando entre PostgreSQL y TimescaleDB. El endpoint stream busca el dato más reciente, mientras que el batch filtra por rango de tiempo y aplica un límite.
+
+## Funciones Añadidas y Resultados por Ver
+
+### Endpoints implementados
+
+Se añadieron dos endpoints en ambas aplicaciones (PostgreSQL y TimescaleDB):
+
+- **Stream:**  
+  - `/data/stream/`  
+  - Devuelve el dato más reciente registrado (simula consulta en tiempo real).
+- **Batch:**  
+  - `/data/batch/?start=...&end=...&limit=...`  
+  - Devuelve un lote de datos en un rango de tiempo, con límite configurable (simula consulta masiva).
+
+### Resultados por ver
+
+#### Hipótesis sobre el rendimiento:
+
+- **Batch (consulta masiva):**
+  - **PostgreSQL:**  
+    - Puede mostrar latencias más altas, especialmente si la tabla es grande y no está particionada.
+    - El acceso a grandes volúmenes de datos puede ser menos eficiente.
+  - **TimescaleDB:**  
+    - Esperamos latencias menores, gracias a la optimización por chunks y particiones temporales.
+    - La consulta por rango de tiempo debería ser mucho más rápida.
+
+- **Stream (último dato):**
+  - **PostgreSQL:**  
+    - Latencia baja, ya que solo busca el registro más reciente.
+    - No debería haber diferencia significativa con TimescaleDB en este caso.
+  - **TimescaleDB:**  
+    - También latencia baja, pero podría ser aún más eficiente si el chunk más reciente está en memoria.
+
+#### Hipótesis generales:
+
+- **TimescaleDB** debería sobresalir en consultas por tiempo (batch), mostrando latencias mucho menores.
+- **PostgreSQL** podría ser más rápido en inserciones masivas, pero menos eficiente en consultas de series de tiempo.
+- En consultas tipo stream (último dato), ambos motores deberían comportarse de manera similar, salvo que la tabla sea extremadamente grande.
+
+## Conclusión General
+
+### Inserción de datos — **PostgreSQL es mejor**
+Porque el escenario es un **batch masivo**, y PostgreSQL maneja mejor este patrón.  
+TimescaleDB, diseñado para **streaming** y datos continuos, incurre en sobrecostos administrativos que afectan su rendimiento en lotes grandes.
+
+### Consulta de datos — **TimescaleDB es mejor**
+Porque sus estructuras internas (hypertables + particiones temporales) optimizan fuertemente las **consultas basadas en tiempo**, típicas en sistemas IoT.
