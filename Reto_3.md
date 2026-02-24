@@ -41,6 +41,18 @@ TimescaleDB recibe más “trabajo extra” durante un batch grande, por eso se 
 
 ## Consulta de datos (JMeter)
 
+Imagenes de los resultados:
+
+#### TimescaleDB
+<img width="1431" height="165" alt="Captura de pantalla 2026-02-23 162228" src="https://github.com/user-attachments/assets/70bb761a-1b6d-4997-b27a-3c8fb5338e77" />
+<img width="619" height="415" alt="Captura de pantalla 2026-02-23 162250" src="https://github.com/user-attachments/assets/3017aa9f-ae63-4e9f-92e1-60619ca50ef5" />
+
+
+#### PostgreSQL
+<img width="1423" height="162" alt="Captura de pantalla 2026-02-23 162222" src="https://github.com/user-attachments/assets/f0978a7d-946b-418e-832d-a8b7d4cfe500" />
+<img width="654" height="382" alt="Captura de pantalla 2026-02-23 162502" src="https://github.com/user-attachments/assets/1b84ed75-f027-4e27-97ec-2a326d7fb370" />
+
+
 En las pruebas de consulta con JMeter:
 
 - **TimescaleDB:** latencias promedio ~3.1 segundos  
