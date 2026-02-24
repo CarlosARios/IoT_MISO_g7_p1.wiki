@@ -158,15 +158,6 @@ Se añadieron dos endpoints en ambas aplicaciones (PostgreSQL y TimescaleDB):
 - **PostgreSQL** podría ser más rápido en inserciones masivas, pero menos eficiente en consultas de series de tiempo.
 - En consultas tipo stream (último dato), ambos motores deberían comportarse de manera similar, salvo que la tabla sea extremadamente grande.
 
-## Conclusión General
-
-### Inserción de datos — **PostgreSQL es mejor**
-Porque el escenario es un **batch masivo**, y PostgreSQL maneja mejor este patrón.  
-TimescaleDB, diseñado para **streaming** y datos continuos, incurre en sobrecostos administrativos que afectan su rendimiento en lotes grandes.
-
-### Consulta de datos — **TimescaleDB es mejor**
-Porque sus estructuras internas (hypertables + particiones temporales) optimizan fuertemente las **consultas basadas en tiempo**, típicas en sistemas IoT.
-
 # Funciones nuevas añadidas
 
 Se implementaron los siguientes endpoints en ambas aplicaciones (PostgreSQL y TimescaleDB):
@@ -237,3 +228,12 @@ Se añadieron dos endpoints en ambas aplicaciones (PostgreSQL y TimescaleDB):
 - **TimescaleDB** debería sobresalir en consultas por tiempo (batch), mostrando latencias mucho menores.
 - **PostgreSQL** podría ser más rápido en inserciones masivas, pero menos eficiente en consultas de series de tiempo.
 - En consultas tipo stream (último dato), ambos motores deberían comportarse de manera similar, salvo que la tabla sea extremadamente grande.
+
+## Conclusión
+
+### Inserción de datos — **PostgreSQL es mejor**
+Porque el escenario es un **batch masivo**, y PostgreSQL maneja mejor este patrón.  
+TimescaleDB, diseñado para **streaming** y datos continuos, incurre en sobrecostos administrativos que afectan su rendimiento en lotes grandes.
+
+### Consulta de datos — **TimescaleDB es mejor**
+Porque sus estructuras internas (hypertables + particiones temporales) optimizan fuertemente las **consultas basadas en tiempo**, típicas en sistemas IoT.
