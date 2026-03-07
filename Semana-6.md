@@ -8,10 +8,10 @@ Los eventos definen **condiciones** (si/entonces) que generan **acciones** sobre
 - **Condición:** `waterLevelCm` cruza umbral **Amarillo**, **Naranja** o **Rojo** (↑ o ↓).  
 - **Fuente:** mensaje MQTT `satc/station/{id}/alert` / telemetría.  
 - **Acciones:**
-  1) Registrar `AlertEvent` (TimescaleDB).  
-  2) Actualizar estado retenido por estación.  
-  3) Notificación comunitaria (WhatsApp/SMS/app).  
-  4) Encolar y enviar al **API SATI** mediante adaptador con validación/ACK.  
+  * Registrar `AlertEvent` (TimescaleDB).  
+  * Actualizar estado retenido por estación.  
+  * Notificación comunitaria (WhatsApp/SMS/app).  
+  * Encolar y enviar al **API SATI** mediante adaptador con validación/ACK.  
 - **Requisitos:** RF04, RF06, RF07, RF08, RF09; HA01, HA07. 
 
 ### 1.2 Dato sospechoso (sensor vs mira limnimétrica)
@@ -79,10 +79,8 @@ Los eventos definen **condiciones** (si/entonces) que generan **acciones** sobre
 ## 4. Diagrama de Componentes (UML) — **espacio para imagen**
 componentes de UI, API SATC, Event Engine, Notificaciones, Ingesta MQTT, Adaptador SATC→SATI y Bases de Datos. Relaciones: UIs→API; Event Engine↔Notificaciones/Adaptador; todos→DB; Estaciones→Gateway→Ingesta.
 
-
 ## 5. Diagrama de Despliegue (UML) — **espacio para imagen**
 nodos físicos/lógicos y dónde corre cada componente: Estación IoT, Gateway (Raspberry Pi/MiniPC), Servidor SATC (nube/on‑prem) y SATI (externo). 
-
 
 ## 6. Anexos
 - **Tópicos MQTT sugeridos:** `satc/station/{id}/telemetry`, `satc/station/{id}/alert`, `satc/station/{id}/health`. 
