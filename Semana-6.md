@@ -38,25 +38,25 @@ Los eventos definen **condiciones** (si/entonces) que generan **acciones** sobre
 
 ## 2. Servicios
 ### 2.1 Panel de estado por estación (Web/Móvil)
-**Descripción:** visualiza nivel, lluvia, umbral, batería, conectividad y último evento.  
-**Datos:** retained MQTT + consultas a TimescaleDB (últimos N min).  
-**Usuarios:** comunidad, escuelas, operadores.  
-**RF/RC:** RF01–RF04, RF06–RF08; RC01, RC06.
+- **Descripción:** visualiza nivel, lluvia, umbral, batería, conectividad y último evento.  
+- **Datos:** retained MQTT + consultas a TimescaleDB (últimos N min).  
+- **Usuarios:** comunidad, escuelas, operadores.  
+- **RF/RC:** RF01–RF04, RF06–RF08; RC01, RC06.
 
 ### 2.2 Notificaciones comunitarias inteligentes
-**Descripción:** distribución automática de alertas por WhatsApp/SMS/app según umbral y protocolo local.  
-**Datos:** `AlertEvent`, `ThresholdConfig`, ubicación.  
-**RF/RC:** RF04, RF07, RF08; HA01, HA07.
+- **Descripción:** distribución automática de alertas por WhatsApp/SMS/app según umbral y protocolo local.  
+- **Datos:** `AlertEvent`, `ThresholdConfig`, ubicación.  
+- **RF/RC:** RF04, RF07, RF08; HA01, HA07.
 
 ### 2.3 Consola de operador SATC
-**Descripción:** gestión y auditoría: discrepancias sensor–mira, salud, mantenimiento, trazabilidad a SATI.  
-**Datos:** `TelemetryRecord`, `CitizenReport`, `MaintenanceLog`, `SatiDelivery`.  
-**RF/RC:** RF05, RF12, RF09; RC07, RC09.
+- **Descripción:** gestión y auditoría: discrepancias sensor–mira, salud, mantenimiento, trazabilidad a SATI.  
+- **Datos:** `TelemetryRecord`, `CitizenReport`, `MaintenanceLog`, `SatiDelivery`.  
+- **RF/RC:** RF05, RF12, RF09; RC07, RC09.
 
 ### 2.4 Adaptador SATC → SATI (Integración)
-**Descripción:** transforma/valida esquema, cola persistente, reintentos, firma/HMAC, trazabilidad de ACK.  
-**Datos:** *events/telemetry* normalizados.  
-**RF/RC:** RF09, RF14; HA03, HA04; RC07, RC09.
+- **Descripción:** transforma/valida esquema, cola persistente, reintentos, firma/HMAC, trazabilidad de ACK.  
+- **Datos:** *events/telemetry* normalizados.  
+- **RF/RC:** RF09, RF14; HA03, HA04; RC07, RC09.
 
 ## 3. Seguridad
 ### 3.1 Alternativas evaluadas
