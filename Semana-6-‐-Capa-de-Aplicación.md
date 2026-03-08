@@ -5,7 +5,7 @@
 Los eventos definen **condiciones** (si/entonces) que generan **acciones** sobre el mundo físico/virtual. Se ejecutan en un *Event Engine* en modo **streaming** consumiendo telemetría y señales del gateway.
 
 ### 1.1 Cruce de umbral (nivel de agua)
-- **Condición:** `waterLevelCm` cruza umbral **Amarillo**, **Naranja** o **Rojo** (↑ o ↓).  
+- **Condición:** `waterLevelCm` cruza umbral **Amarillo**, **Naranja** o **Rojo**.  
 - **Fuente:** mensaje MQTT `satc/station/{id}/alert` / telemetría.  
 - **Acciones:**
   * Registrar `AlertEvent` (TimescaleDB).  
