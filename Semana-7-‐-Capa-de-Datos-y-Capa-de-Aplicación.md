@@ -258,7 +258,7 @@ El diseño del tablero se basa en **principios de buenas prácticas en visualiza
 
 El tablero utiliza **elementos visuales simples** para facilitar la interpretación rápida del estado del sistema.
 
-Se utilizan gráficos claros, colores contrastantes y agrupación lógica de información.
+Se utilizan gráficos, colores contrastantes y agrupación lógica de información.
 
 ---
 
@@ -282,7 +282,7 @@ El sistema utiliza colores para representar niveles de riesgo.
 | Amarillo | Advertencia |
 | Rojo | Nivel crítico |
 
-Este esquema coincide con los sistemas de alerta utilizados por las autoridades.
+Este esquema coincide con los sistemas de alerta utilizados generalmente, que la sociedad suele entender.
 
 ---
 
@@ -290,9 +290,11 @@ Este esquema coincide con los sistemas de alerta utilizados por las autoridades.
 
 El tablero permite identificar rápidamente:
 
+- estaciones activas
 - estaciones con riesgo
+- nivel de agua
+- estado de estaciones
 - evolución del nivel del agua
-- eventos recientes
 - alertas activas
 
 Esto permite reaccionar rápidamente ante **situaciones de emergencia**.
