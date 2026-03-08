@@ -361,9 +361,6 @@ Finalmente, en la **capa de aplicación**, el sistema ofrece servicios orientado
 
 # 8. Video de presentación
 
-El video de presentación explica las decisiones de diseño del sistema IoT utilizando el Canvas como estructura principal. En el video se describe el problema abordado por el sistema, los interesados involucrados, la arquitectura general de la solución y las decisiones tomadas en cada una de las capas del sistema IoT. Asimismo, se presenta el mockup del tablero de control y se argumenta cómo las visualizaciones propuestas apoyan la toma de decisiones frente a posibles eventos de creciente.
----
-
 ## Contenido del video
 
 1. Introducción del problema  
