@@ -1,5 +1,5 @@
 
-# Semana 6 — Capa de Aplicación (Lógica) · SATC Manizales
+# Semana 6 — Capa de Aplicación
 
 ## 1. Procesamiento de eventos
 Los eventos definen **condiciones** (si/entonces) que generan **acciones** sobre el mundo físico/virtual. Se ejecutan en un *Event Engine* en modo **streaming** consumiendo telemetría y señales del gateway.
