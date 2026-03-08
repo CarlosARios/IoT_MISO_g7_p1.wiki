@@ -1,5 +1,4 @@
-# Sistema de Alerta Temprana Comunitario (SATC)
-## Diseño de la capa de datos y capa de aplicación
+## Sistema de Alerta Temprana Comunitario (SATC)
 
 Este documento describe el diseño de la **capa de datos** y la **capa de aplicación** del Sistema de Alerta Temprana Comunitario (SATC) para el monitoreo de crecientes en la cuenca de la quebrada Manizales.
 
@@ -105,10 +104,9 @@ El sistema clasifica el riesgo en cuatro niveles.
 |---|---|---|
 | Normal | Condiciones seguras | Monitoreo continuo |
 | Amarillo | Incremento del nivel del agua | Alerta preventiva |
-| Naranja | Riesgo significativo | Preparación de evacuación |
 | Rojo | Riesgo inminente | Evacuación inmediata |
 
-Cuando se detecta un **nivel naranja o rojo**, el sistema envía **notificaciones a las autoridades y a la comunidad**.
+Cuando se detecta un **nivel rojo**, el sistema envía **notificaciones a las autoridades y a la comunidad**.
 
 ---
 
@@ -116,8 +114,8 @@ Cuando se detecta un **nivel naranja o rojo**, el sistema envía **notificacione
 
 La plataforma ofrece los siguientes servicios.
 
-- Visualización de datos en tiempo real  
-- Historial de niveles del agua  
+- Visualización de datos
+- Historial de niveles del agua vs tiempo
 - Gestión de estaciones IoT  
 - Gestión de usuarios comunitarios  
 - Sistema de notificaciones  
@@ -191,7 +189,6 @@ Cada estación se representa mediante un marcador de color que indica su estado.
 |---|---|
 | Verde | Normal |
 | Amarillo | Advertencia |
-| Naranja | Riesgo alto |
 | Rojo | Emergencia |
 
 ---
@@ -283,7 +280,6 @@ El sistema utiliza colores para representar niveles de riesgo.
 |---|---|
 | Verde | Condición normal |
 | Amarillo | Advertencia |
-| Naranja | Riesgo alto |
 | Rojo | Nivel crítico |
 
 Este esquema coincide con los sistemas de alerta utilizados por las autoridades.
