@@ -346,48 +346,36 @@ El uso de edge/fog computing permite:
 
 El Canvas IoT sintetiza las decisiones del sistema.
 
----
-
-## Interesados
+### Interesados
 
 - Comunidad de Maltería, Juanchito y Verdum
 - Alcaldía de Manizales
 - Operadores SATC
 - Equipos de respuesta
 
----
-
-## Dispositivos
+### Dispositivos
 
 - sensores ultrasónicos
 - pluviómetros
 - miras limnimétricas
 - estaciones IoT
 
----
-
-## Red
+### Red
 
 - LoRaWAN para comunicación de sensores
 - 4G/LTE para conexión con SATC
 
----
-
-## Sesión
+### Sesión
 
 - MQTT como protocolo de comunicación
 
----
-
-## Datos
+### Datos
 
 - almacenamiento de telemetría
 - registros de eventos
 - validación comunitaria
 
----
-
-## Aplicación
+### Aplicación
 
 - tablero de control
 - visualización de datos
