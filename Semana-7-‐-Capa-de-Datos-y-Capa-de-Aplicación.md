@@ -22,7 +22,7 @@ El sistema recolecta tres tipos principales de datos.
 |---|---|
 | Nivel de agua | Altura del nivel del cauce detectado por sensor ultrasónico |
 | Precipitación | Cantidad de lluvia registrada por el pluviómetro |
-| Nivel de alerta | Estado del sistema (Normal, Amarillo, Naranja, Rojo) |
+| Nivel de alerta | Estado del sistema (Normal, Amarillo, Rojo) |
 | Batería | Porcentaje de carga del dispositivo |
 | Estado del sensor | Indicadores de salud del sistema |
 
