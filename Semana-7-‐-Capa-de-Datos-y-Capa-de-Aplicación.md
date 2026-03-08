@@ -341,52 +341,27 @@ El uso de edge/fog computing permite:
 - garantizar operación en zonas rurales
 
 ---
-
 # 7. Actualización del Canvas IoT
 
-El Canvas IoT sintetiza las decisiones del sistema.
+El Canvas IoT sintetiza las decisiones clave tomadas en el diseño del sistema, permitiendo visualizar de manera integrada los actores involucrados, los dispositivos utilizados, la infraestructura de comunicación y los servicios de la aplicación.
 
-### Interesados
+En cuanto a los **interesados**, el sistema está diseñado principalmente para apoyar a la comunidad de las zonas de Maltería, Juanchito y Verdum, quienes se ven directamente afectadas por posibles crecientes de la quebrada. Adicionalmente, participan como actores relevantes la Alcaldía de Manizales, los operadores del sistema SATC y los equipos de respuesta ante emergencias, quienes utilizan la información generada por el sistema para coordinar acciones de monitoreo, prevención y respuesta.
 
-- Comunidad de Maltería, Juanchito y Verdum
-- Alcaldía de Manizales
-- Operadores SATC
-- Equipos de respuesta
+Respecto a los **dispositivos**, el sistema utiliza estaciones IoT equipadas con sensores que permiten medir variables relevantes para el monitoreo hidrológico. Entre estos dispositivos se incluyen sensores ultrasónicos para medir el nivel del agua, pluviómetros para registrar la precipitación y miras limnimétricas que permiten validar visualmente los niveles del cauce. Estas estaciones conforman la infraestructura de monitoreo distribuido en la cuenca.
 
-### Dispositivos
+En la **capa de red**, la comunicación entre los sensores y el gateway se realiza mediante tecnología LoRaWAN, la cual permite transmitir datos a larga distancia con bajo consumo energético, lo que resulta adecuado para entornos rurales o zonas con infraestructura limitada. Posteriormente, la información es transmitida hacia los servicios centrales del sistema mediante conectividad 4G/LTE.
 
-- sensores ultrasónicos
-- pluviómetros
-- miras limnimétricas
-- estaciones IoT
+En la **capa de sesión**, el sistema utiliza el protocolo MQTT para la transmisión de datos entre los dispositivos, el gateway y los servicios centrales. Este protocolo es ampliamente utilizado en sistemas IoT debido a su eficiencia, baja latencia y capacidad para manejar comunicaciones basadas en publicación y suscripción.
 
-### Red
+En relación con la **gestión de datos**, el sistema almacena la telemetría proveniente de los sensores, los registros de eventos generados por el sistema y los reportes o validaciones comunitarias. Esta información permite analizar tendencias históricas, identificar eventos críticos y apoyar los procesos de toma de decisiones.
 
-- LoRaWAN para comunicación de sensores
-- 4G/LTE para conexión con SATC
-
-### Sesión
-
-- MQTT como protocolo de comunicación
-
-### Datos
-
-- almacenamiento de telemetría
-- registros de eventos
-- validación comunitaria
-
-### Aplicación
-
-- tablero de control
-- visualización de datos
-- sistema de alertas
+Finalmente, en la **capa de aplicación**, el sistema ofrece servicios orientados a la visualización y gestión de la información. Entre estos servicios se encuentra el tablero de control, que permite visualizar el estado del sistema en tiempo real, la evolución del nivel del agua y las alertas activas, facilitando así la toma de decisiones por parte de las autoridades y la comunidad.
 
 ---
 
 # 8. Video de presentación
 
-El video explica las decisiones de diseño del sistema IoT utilizando el Canvas como guía.
-
+El video de presentación explica las decisiones de diseño del sistema IoT utilizando el Canvas como estructura principal. En el video se describe el problema abordado por el sistema, los interesados involucrados, la arquitectura general de la solución y las decisiones tomadas en cada una de las capas del sistema IoT. Asimismo, se presenta el mockup del tablero de control y se argumenta cómo las visualizaciones propuestas apoyan la toma de decisiones frente a posibles eventos de creciente.
 ---
 
 ## Contenido del video
