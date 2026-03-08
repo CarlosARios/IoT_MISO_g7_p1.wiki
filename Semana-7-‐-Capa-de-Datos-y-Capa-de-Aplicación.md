@@ -349,13 +349,13 @@ En cuanto a los **interesados**, el sistema está diseñado principalmente para 
 
 Respecto a los **dispositivos**, el sistema utiliza estaciones IoT equipadas con sensores que permiten medir variables relevantes para el monitoreo hidrológico. Entre estos dispositivos se incluyen sensores ultrasónicos para medir el nivel del agua, pluviómetros para registrar la precipitación y miras limnimétricas que permiten validar visualmente los niveles del cauce. Estas estaciones conforman la infraestructura de monitoreo distribuido en la cuenca.
 
-En la **capa de red**, la comunicación entre los sensores y el gateway se realiza mediante tecnología LoRaWAN, la cual permite transmitir datos a larga distancia con bajo consumo energético, lo que resulta adecuado para entornos rurales o zonas con infraestructura limitada. Posteriormente, la información es transmitida hacia los servicios centrales del sistema mediante conectividad 4G/LTE.
+-**Capa de red:** la comunicación entre los sensores y el gateway se realiza mediante tecnología LoRaWAN, la cual permite transmitir datos a larga distancia con bajo consumo energético, lo que resulta adecuado para entornos rurales o zonas con infraestructura limitada. Posteriormente, la información es transmitida hacia los servicios centrales del sistema mediante conectividad 4G/LTE.
 
-En la **capa de sesión**, el sistema utiliza el protocolo MQTT para la transmisión de datos entre los dispositivos, el gateway y los servicios centrales. Este protocolo es ampliamente utilizado en sistemas IoT debido a su eficiencia, baja latencia y capacidad para manejar comunicaciones basadas en publicación y suscripción.
+-**Capa de sesión:** el sistema utiliza el protocolo MQTT para la transmisión de datos entre los dispositivos, el gateway y los servicios centrales. Este protocolo es ampliamente utilizado en sistemas IoT debido a su eficiencia, baja latencia y capacidad para manejar comunicaciones basadas en publicación y suscripción.
 
-En relación con la **gestión de datos**, el sistema almacena la telemetría proveniente de los sensores, los registros de eventos generados por el sistema y los reportes o validaciones comunitarias. Esta información permite analizar tendencias históricas, identificar eventos críticos y apoyar los procesos de toma de decisiones.
+-**Gestión de datos:** el sistema almacena la telemetría proveniente de los sensores, los registros de eventos generados por el sistema y los reportes o validaciones comunitarias. Esta información permite analizar tendencias históricas, identificar eventos críticos y apoyar los procesos de toma de decisiones.
 
-Finalmente, en la **capa de aplicación**, el sistema ofrece servicios orientados a la visualización y gestión de la información. Entre estos servicios se encuentra el tablero de control, que permite visualizar el estado del sistema en tiempo real, la evolución del nivel del agua y las alertas activas, facilitando así la toma de decisiones por parte de las autoridades y la comunidad.
+-**Capa de aplicación:** el sistema ofrece servicios orientados a la visualización y gestión de la información. Entre estos servicios se encuentra el tablero de control, que permite visualizar el estado del sistema en tiempo real, la evolución del nivel del agua y las alertas activas, facilitando así la toma de decisiones por parte de las autoridades y la comunidad.
 
 ---
 
