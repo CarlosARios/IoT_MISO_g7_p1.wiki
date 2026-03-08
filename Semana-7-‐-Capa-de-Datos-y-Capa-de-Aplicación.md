@@ -305,49 +305,30 @@ Esto permite reaccionar rápidamente ante **situaciones de emergencia**.
 
 El sistema utiliza una arquitectura que combina **computación de borde (edge computing)** y **computación de niebla (fog computing)**.
 
----
 
-# Computación de borde
+## Computación de borde
 
-Las estaciones IoT realizan procesamiento local para:
+Las estaciones IoT realizan procesamiento local para lectura de sensores, filtrado de datos, evaluación de umbrales y activación de alarmas locales. 
+Esto permite generar alertas incluso si la conexión de red falla, lo que es fundamental para la seguridad de la población.
 
-- lectura de sensores
-- filtrado de datos
-- evaluación de umbrales
-- activación de alarmas locales
-
-Esto permite generar alertas incluso si la conexión de red falla.
-
----
 
 # Computación de niebla
 
-El gateway comunitario actúa como nodo de niebla y realiza funciones adicionales.
+El gateway comunitario actúa como nodo de niebla y realiza funciones adicionales como agregación de datos, gestión de mensajes MQTT, almacenamiento temporal yenvío de información al sistema central.
 
-- agregación de datos
-- gestión de mensajes MQTT
-- almacenamiento temporal
-- envío de información al sistema central
-
----
 
 # Justificación
 
-El uso de edge/fog computing permite:
-
-- reducir la latencia de las alertas
-- mejorar resiliencia ante fallas de red
-- disminuir tráfico hacia la nube
-- garantizar operación en zonas rurales
+El uso de edge/fog computing permite reducir la latencia de las alertas, mejorar resiliencia ante fallas de red, disminuir tráfico hacia la nube y garantizar operación en zonas rurales
 
 ---
 # 7. Actualización del Canvas IoT
 
 El Canvas IoT sintetiza las decisiones clave tomadas en el diseño del sistema, permitiendo visualizar de manera integrada los actores involucrados, los dispositivos utilizados, la infraestructura de comunicación y los servicios de la aplicación.
 
-En cuanto a los **interesados**, el sistema está diseñado principalmente para apoyar a la comunidad de las zonas de Maltería, Juanchito y Verdum, quienes se ven directamente afectadas por posibles crecientes de la quebrada. Adicionalmente, participan como actores relevantes la Alcaldía de Manizales, los operadores del sistema SATC y los equipos de respuesta ante emergencias, quienes utilizan la información generada por el sistema para coordinar acciones de monitoreo, prevención y respuesta.
+-**Interesados:**, el sistema está diseñado principalmente para apoyar a la comunidad de las zonas de Maltería, Juanchito y Verdum, quienes se ven directamente afectadas por posibles crecientes de la quebrada. Adicionalmente, participan como actores relevantes la Alcaldía de Manizales, los operadores del sistema SATC y los equipos de respuesta ante emergencias, quienes utilizan la información generada por el sistema para coordinar acciones de monitoreo, prevención y respuesta.
 
-Respecto a los **dispositivos**, el sistema utiliza estaciones IoT equipadas con sensores que permiten medir variables relevantes para el monitoreo hidrológico. Entre estos dispositivos se incluyen sensores ultrasónicos para medir el nivel del agua, pluviómetros para registrar la precipitación y miras limnimétricas que permiten validar visualmente los niveles del cauce. Estas estaciones conforman la infraestructura de monitoreo distribuido en la cuenca.
+-**Dispositivos:** el sistema utiliza estaciones IoT equipadas con sensores que permiten medir variables relevantes para el monitoreo hidrológico. Entre estos dispositivos se incluyen sensores ultrasónicos para medir el nivel del agua, pluviómetros para registrar la precipitación y miras limnimétricas que permiten validar visualmente los niveles del cauce. Estas estaciones conforman la infraestructura de monitoreo distribuido en la cuenca.
 
 -**Capa de red:** la comunicación entre los sensores y el gateway se realiza mediante tecnología LoRaWAN, la cual permite transmitir datos a larga distancia con bajo consumo energético, lo que resulta adecuado para entornos rurales o zonas con infraestructura limitada. Posteriormente, la información es transmitida hacia los servicios centrales del sistema mediante conectividad 4G/LTE.
 
