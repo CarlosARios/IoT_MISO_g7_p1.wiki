@@ -1,113 +1,126 @@
-Este documento describe el diseño de la capa de datos y la capa de aplicación del Sistema de Alerta Temprana Comunitario (SATC) para el monitoreo de crecientes en la cuenca de la quebrada Manizales.
+# Sistema de Alerta Temprana Comunitario (SATC)
+## Diseño de la capa de datos y capa de aplicación
 
-El sistema integra estaciones IoT que recolectan datos hidrológicos y ambientales, los transmite hacia un gateway mediante LoRaWAN y posteriormente hacia los servicios centrales SATC utilizando MQTT y servicios web.
+Este documento describe el diseño de la **capa de datos** y la **capa de aplicación** del Sistema de Alerta Temprana Comunitario (SATC) para el monitoreo de crecientes en la cuenca de la quebrada Manizales.
+
+El sistema integra estaciones IoT que recolectan datos hidrológicos y ambientales, los transmite hacia un gateway mediante **LoRaWAN** y posteriormente hacia los servicios centrales del sistema utilizando **MQTT y servicios web**.
 
 ---
 
 # 1. Capa de Datos
 
-La capa de datos se encarga de almacenar, procesar y gestionar la información generada por los dispositivos IoT y por los reportes comunitarios.
+La capa de datos se encarga de **almacenar, procesar y gestionar la información generada por los dispositivos IoT y por los reportes comunitarios**.
 
-## 1.1 Tipos de datos recolectados
+---
+
+# 1.1 Tipos de datos recolectados
 
 El sistema recolecta tres tipos principales de datos.
 
-### Datos de sensores
+## Datos de sensores
 
 | Variable | Descripción |
 |---|---|
-Nivel de agua | Altura del nivel del cauce detectado por sensor ultrasónico |
-Precipitación | Cantidad de lluvia registrada por el pluviómetro |
-Nivel de alerta | Estado del sistema (Normal, Amarillo, Naranja, Rojo) |
-Batería | Porcentaje de carga del dispositivo |
-Estado del sensor | Indicadores de salud del sistema |
-
-### Datos comunitarios
-
-| Variable | Descripción |
-|---|---|
-Observación visual | Validación manual del nivel de agua |
-Usuario | Identificación del observador |
-Fecha y hora | Momento del registro |
-
-### Datos del sistema
-
-| Variable | Descripción |
-|---|---|
-ID estación | Identificador único del nodo |
-Ubicación | Coordenadas geográficas |
-Estado de conectividad | Calidad de conexión del dispositivo |
-Eventos | Alarmas o cambios de estado |
+| Nivel de agua | Altura del nivel del cauce detectado por sensor ultrasónico |
+| Precipitación | Cantidad de lluvia registrada por el pluviómetro |
+| Nivel de alerta | Estado del sistema (Normal, Amarillo, Naranja, Rojo) |
+| Batería | Porcentaje de carga del dispositivo |
+| Estado del sensor | Indicadores de salud del sistema |
 
 ---
 
-## 1.2 Modelo de almacenamiento
+## Datos comunitarios
 
-Los datos recolectados por las estaciones se almacenan en una base de datos central del SATC.
+| Variable | Descripción |
+|---|---|
+| Observación visual | Validación manual del nivel de agua |
+| Usuario | Identificación del observador |
+| Fecha y hora | Momento del registro |
 
-Se recomienda un modelo híbrido:
+---
+
+## Datos del sistema
+
+| Variable | Descripción |
+|---|---|
+| ID estación | Identificador único del nodo |
+| Ubicación | Coordenadas geográficas |
+| Estado de conectividad | Calidad de conexión del dispositivo |
+| Eventos | Alarmas o cambios de estado |
+
+---
+
+# 1.2 Modelo de almacenamiento
+
+Los datos recolectados por las estaciones se almacenan en una **base de datos central del SATC**.
+
+Se recomienda un modelo híbrido que permita manejar diferentes tipos de información.
 
 | Tipo de base de datos | Uso |
 |---|---|
-Base de datos de series de tiempo | almacenamiento de telemetría |
-Base de datos relacional | usuarios, estaciones, eventos |
-Almacenamiento de logs | auditoría y mantenimiento |
+| Base de datos de series de tiempo | Almacenamiento de telemetría |
+| Base de datos relacional | Usuarios, estaciones y eventos |
+| Almacenamiento de logs | Auditoría y mantenimiento |
 
-Este modelo permite analizar tendencias históricas y facilitar la toma de decisiones.
+Este modelo permite analizar **tendencias históricas y facilitar la toma de decisiones**.
 
 ---
 
-## 1.3 Flujo de datos
+# 1.3 Flujo de datos
 
 El flujo de información dentro del sistema es el siguiente:
 
+<img width="681" height="281" alt="IoTDiagram drawio" src="https://github.com/user-attachments/assets/3ef22975-7094-4e08-86f9-0964e27da377" />
 
-Este flujo permite integrar los datos comunitarios con el sistema institucional de monitoreo.
+
+Este flujo permite integrar los **datos comunitarios con el sistema institucional de monitoreo**.
 
 ---
 
 # 2. Capa de Aplicación (Lógica)
 
-La capa de aplicación implementa la lógica de negocio del sistema.
-
-## 2.1 Procesamiento de eventos
-
-El sistema ejecuta los siguientes procesos:
-
-| Proceso | Descripción |
-|---|---|
-Ingesta de datos | recepción de telemetría desde estaciones |
-Validación | verificación de integridad y formato |
-Evaluación de umbrales | comparación con niveles críticos |
-Generación de alertas | activación de alarmas locales y notificaciones |
-Registro histórico | almacenamiento de eventos |
+La capa de aplicación implementa la **lógica de negocio del sistema**, encargada de procesar los datos y generar alertas.
 
 ---
 
-## 2.2 Evaluación de alertas
+# 2.1 Procesamiento de eventos
+
+El sistema ejecuta los siguientes procesos.
+
+| Proceso | Descripción |
+|---|---|
+| Ingesta de datos | Recepción de telemetría desde estaciones |
+| Validación | Verificación de integridad y formato |
+| Evaluación de umbrales | Comparación con niveles críticos |
+| Generación de alertas | Activación de alarmas locales y notificaciones |
+| Registro histórico | Almacenamiento de eventos |
+
+---
+
+# 2.2 Evaluación de alertas
 
 El sistema clasifica el riesgo en cuatro niveles.
 
 | Nivel | Descripción | Acción |
 |---|---|---|
-Normal | condiciones seguras | monitoreo continuo |
-Amarillo | incremento del nivel del agua | alerta preventiva |
-Naranja | riesgo significativo | preparación de evacuación |
-Rojo | riesgo inminente | evacuación inmediata |
+| Normal | Condiciones seguras | Monitoreo continuo |
+| Amarillo | Incremento del nivel del agua | Alerta preventiva |
+| Naranja | Riesgo significativo | Preparación de evacuación |
+| Rojo | Riesgo inminente | Evacuación inmediata |
 
-Cuando se detecta un nivel naranja o rojo se envían notificaciones comunitarias.
+Cuando se detecta un **nivel naranja o rojo**, el sistema envía **notificaciones a las autoridades y a la comunidad**.
 
 ---
 
-## 2.3 Servicios de la aplicación
+# 2.3 Servicios de la aplicación
 
-La plataforma ofrece los siguientes servicios:
+La plataforma ofrece los siguientes servicios.
 
-- Visualización de datos en tiempo real
-- Historial de niveles del agua
-- Gestión de estaciones IoT
-- Gestión de usuarios comunitarios
-- Sistema de notificaciones
+- Visualización de datos en tiempo real  
+- Historial de niveles del agua  
+- Gestión de estaciones IoT  
+- Gestión de usuarios comunitarios  
+- Sistema de notificaciones  
 
 ---
 
@@ -115,60 +128,99 @@ La plataforma ofrece los siguientes servicios:
 
 El tablero de control incluye ayudas visuales que permiten interpretar rápidamente el estado de la quebrada.
 
-## Visualización 1: Gráfica de nivel del agua
-
-La primera visualización es una gráfica temporal del nivel del agua.
-
-### Descripción
-
-- Eje X: tiempo
-- Eje Y: nivel del agua en centímetros
-- Líneas de referencia: umbrales amarillo, naranja y rojo
-
-### Decisiones que soporta
-
-Esta gráfica permite identificar tendencias de crecimiento del nivel del agua y anticipar posibles crecientes.
-
-### Datos que informan la decisión
-
-- Nivel del agua
-- Precipitación
-- Historial de mediciones
-
-### Usuarios que toman la decisión
-
-- Comunidad local
-- Operadores del SATC
-- Autoridades municipales
+Estas visualizaciones permiten **identificar tendencias, detectar situaciones de riesgo y apoyar la toma de decisiones**.
 
 ---
 
-## Visualización 2: Mapa de estaciones
+# Visualización 1: Gráfica de nivel del agua vs tiempo
 
-La segunda visualización es un mapa interactivo con las estaciones de monitoreo.
+## Descripción
 
-### Descripción
+Esta visualización corresponde a una **gráfica temporal** que muestra la evolución del nivel del agua detectado por las estaciones IoT.
 
-Cada estación se representa con un marcador de color:
+- **Eje X:** tiempo (horas)
+- **Eje Y:** nivel del agua en metros
+- **Curva:** evolución del nivel del agua
+- **Líneas de referencia:** umbrales de alerta
+
+Esta gráfica permite identificar **tendencias de crecimiento del nivel del agua en tiempo real**.
+
+---
+
+## Decisiones que soporta
+
+Esta visualización permite tomar decisiones como:
+
+- Detectar **tendencias de aumento del nivel del agua**
+- Identificar **posibles crecientes repentinas**
+- Activar **protocolos de alerta temprana**
+- Priorizar zonas de monitoreo
+
+---
+
+## Datos que informan la decisión
+
+La gráfica utiliza los siguientes datos:
+
+- Nivel del agua medido por sensores ultrasónicos
+- Historial de mediciones
+- Umbrales de alerta definidos por el sistema
+
+---
+
+## Personas que toman decisiones
+
+Las decisiones basadas en esta visualización pueden ser tomadas por:
+
+- Autoridades de gestión del riesgo
+- Operadores del sistema SATC
+- Líderes comunitarios
+- Equipos de respuesta a emergencias
+
+---
+
+# Visualización 2: Mapa de estaciones
+
+## Descripción
+
+La segunda visualización corresponde a un **mapa geográfico** que muestra la ubicación de las estaciones de monitoreo.
+
+Cada estación se representa mediante un marcador de color que indica su estado.
 
 | Color | Estado |
 |---|---|
-Verde | Normal |
-Amarillo | Advertencia |
-Naranja | Riesgo alto |
-Rojo | Emergencia |
+| Verde | Normal |
+| Amarillo | Advertencia |
+| Naranja | Riesgo alto |
+| Rojo | Emergencia |
 
-### Decisiones que soporta
+---
 
-Permite identificar rápidamente qué zonas presentan mayor riesgo.
+## Decisiones que soporta
 
-### Datos utilizados
+El mapa permite:
 
-- Ubicación de estaciones
-- Nivel de alerta
-- Estado del sensor
+- Identificar **zonas críticas dentro de la cuenca**
+- Priorizar **acciones de monitoreo**
+- Coordinar **equipos de respuesta**
+- Detectar **patrones geográficos de riesgo**
 
-### Usuarios que toman decisiones
+---
+
+## Datos utilizados
+
+Los datos utilizados incluyen:
+
+- Ubicación geográfica de estaciones
+- Nivel actual del agua
+- Estado de alerta
+- Última actualización
+
+---
+
+## Usuarios que toman decisiones
+
+Esta visualización es utilizada por:
 
 - Autoridades de gestión del riesgo
 - Comunidad local
@@ -178,79 +230,114 @@ Permite identificar rápidamente qué zonas presentan mayor riesgo.
 
 # 4. Mockup del tablero de control
 
-El tablero de control integra las visualizaciones principales del sistema.
+El siguiente mockup representa una **vista estática del tablero de control del sistema IoT**.
+
+<img width="1161" height="761" alt="IoTMockUp drawio" src="https://github.com/user-attachments/assets/868cf78b-2995-4429-8013-f6486de9ab68" />
+
+
+---
 
 ## Componentes del tablero
 
-El tablero incluye los siguientes elementos:
+El tablero integra múltiples componentes que permiten comprender rápidamente el estado del sistema.
 
-1. Mapa de estaciones IoT
-2. Gráfica temporal de nivel del agua
-3. Panel de alertas activas
-4. Estado de dispositivos
+1. Indicadores generales del sistema  
+2. Mapa de estaciones IoT  
+3. Estado de estaciones  
+4. Gráfica temporal de nivel del agua  
+5. Panel de alertas activas  
 
+Estos elementos permiten que los usuarios obtengan una **visión global del sistema en una sola pantalla**.
 
 ---
 
 # 5. Explicación del diseño del tablero
 
-El diseño del tablero se basa en principios de buenas prácticas de visualización de datos.
+El diseño del tablero se basa en **principios de buenas prácticas en visualización de datos y diseño de dashboards**.
 
-### Principio de simplicidad
+---
 
-Se utilizan colores y gráficos simples que permiten interpretar rápidamente el estado del sistema.
+## Principio de simplicidad
 
-### Jerarquía visual
+El tablero utiliza **elementos visuales simples** para facilitar la interpretación rápida del estado del sistema.
 
-La información más crítica (alertas y niveles de agua) se ubica en las secciones principales del tablero.
+Se utilizan gráficos claros, colores contrastantes y agrupación lógica de información.
 
-### Codificación por color
+---
 
-Se emplea un esquema de colores consistente con los niveles de alerta utilizados por los sistemas de gestión del riesgo.
+## Jerarquía visual
 
-### Interpretación rápida
+La interfaz prioriza la información más importante.
 
-El tablero permite a los usuarios identificar rápidamente:
+- Los **indicadores principales** se ubican en la parte superior.
+- El **mapa de estaciones** y la **gráfica temporal** ocupan la mayor parte del espacio.
+- Las **alertas activas** se muestran en un panel destacado.
+
+---
+
+## Codificación por color
+
+El sistema utiliza colores para representar niveles de riesgo.
+
+| Color | Significado |
+|---|---|
+| Verde | Condición normal |
+| Amarillo | Advertencia |
+| Naranja | Riesgo alto |
+| Rojo | Nivel crítico |
+
+Este esquema coincide con los sistemas de alerta utilizados por las autoridades.
+
+---
+
+## Interpretación rápida
+
+El tablero permite identificar rápidamente:
 
 - estaciones con riesgo
 - evolución del nivel del agua
 - eventos recientes
+- alertas activas
+
+Esto permite reaccionar rápidamente ante **situaciones de emergencia**.
 
 ---
 
 # 6. Uso de computación de borde / niebla
 
-El sistema utiliza computación de borde para mejorar la resiliencia y reducir la latencia.
+El sistema utiliza una arquitectura que combina **computación de borde (edge computing)** y **computación de niebla (fog computing)**.
 
-## Computación de borde
+---
 
-Las estaciones IoT ejecutan procesamiento local para:
+# Computación de borde
+
+Las estaciones IoT realizan procesamiento local para:
 
 - lectura de sensores
 - filtrado de datos
 - evaluación de umbrales
 - activación de alarmas locales
 
-Esto permite que las alertas se generen incluso si la conexión de red falla.
+Esto permite generar alertas incluso si la conexión de red falla.
 
 ---
 
-## Computación de niebla
+# Computación de niebla
 
-El gateway comunitario realiza procesamiento adicional:
+El gateway comunitario actúa como nodo de niebla y realiza funciones adicionales.
 
 - agregación de datos
 - gestión de mensajes MQTT
 - almacenamiento temporal
-- envío de información al SATC
+- envío de información al sistema central
 
 ---
 
-## Justificación
+# Justificación
 
 El uso de edge/fog computing permite:
 
-- reducir latencia en alertas
+- reducir la latencia de las alertas
 - mejorar resiliencia ante fallas de red
 - disminuir tráfico hacia la nube
 - garantizar operación en zonas rurales
@@ -261,36 +348,48 @@ El uso de edge/fog computing permite:
 
 El Canvas IoT sintetiza las decisiones del sistema.
 
-### Interesados
+---
+
+## Interesados
 
 - Comunidad de Maltería, Juanchito y Verdum
 - Alcaldía de Manizales
-- Operadores SATI
+- Operadores SATC
 - Equipos de respuesta
 
-### Dispositivos
+---
+
+## Dispositivos
 
 - sensores ultrasónicos
 - pluviómetros
 - miras limnimétricas
 - estaciones IoT
 
-### Red
+---
+
+## Red
 
 - LoRaWAN para comunicación de sensores
 - 4G/LTE para conexión con SATC
 
-### Sesión
+---
+
+## Sesión
 
 - MQTT como protocolo de comunicación
 
-### Datos
+---
+
+## Datos
 
 - almacenamiento de telemetría
 - registros de eventos
 - validación comunitaria
 
-### Aplicación
+---
+
+## Aplicación
 
 - tablero de control
 - visualización de datos
@@ -300,13 +399,16 @@ El Canvas IoT sintetiza las decisiones del sistema.
 
 # 8. Video de presentación
 
-El video describe las decisiones de diseño del sistema IoT utilizando el Canvas como guía.
+El video explica las decisiones de diseño del sistema IoT utilizando el Canvas como guía.
+
+---
 
 ## Contenido del video
 
-1. Introducción del problema
-2. Interesados y requisitos
-3. Arquitectura del sistema
-4. Diseño de las capas IoT
-5. Explicación del tablero de control
+1. Introducción del problema  
+2. Interesados y requisitos  
+3. Arquitectura del sistema  
+4. Diseño de las capas IoT  
+5. Explicación del tablero de control  
+6. Uso de edge y fog computing  
 
