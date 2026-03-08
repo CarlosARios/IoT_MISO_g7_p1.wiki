@@ -76,11 +76,15 @@ Los eventos definen **condiciones** (si/entonces) que generan **acciones** sobre
 - Limitación de tasa, *throttling* y protección CSRF/CORS en UIs.  
 - Validación estricta de *payloads* y sanitización contra inyección.
 
-## 4. Diagrama de Componentes (UML) — **espacio para imagen**
+## 4. Diagrama de Componentes (UML)
 componentes de UI, API SATC, Event Engine, Notificaciones, Ingesta MQTT, Adaptador SATC→SATI y Bases de Datos. Relaciones: UIs→API; Event Engine↔Notificaciones/Adaptador; todos→DB; Estaciones→Gateway→Ingesta.
 
-## 5. Diagrama de Despliegue (UML) — **espacio para imagen**
-nodos físicos/lógicos y dónde corre cada componente: Estación IoT, Gateway (Raspberry Pi/MiniPC), Servidor SATC (nube/on‑prem) y SATI (externo). 
+<img width="1392" height="412" alt="SATC_Component_Diagram" src="https://github.com/user-attachments/assets/ed5a23e5-0320-4cfc-85e8-2a42f053028c" />
+
+## 5. Diagrama de Despliegue (UML)
+nodos físicos/lógicos y dónde corre cada componente: Estación IoT, Gateway (Raspberry Pi/MiniPC), Servidor SATC (nube/on‑prem) y SATI (externo).
+
+<img width="1643" height="201" alt="SATC_Deployment_Diagram" src="https://github.com/user-attachments/assets/eb4af406-29cd-498c-b0c4-a625d1368c00" />
 
 ## 6. Anexos
 - **Tópicos MQTT sugeridos:** `satc/station/{id}/telemetry`, `satc/station/{id}/alert`, `satc/station/{id}/health`. 
