@@ -1,6 +1,3 @@
-# Sistema IoT de Alerta Temprana Comunitario  
-## Capa de Datos y Capa de Aplicación
-
 Este documento describe el diseño de la capa de datos y la capa de aplicación del Sistema de Alerta Temprana Comunitario (SATC) para el monitoreo de crecientes en la cuenca de la quebrada Manizales.
 
 El sistema integra estaciones IoT que recolectan datos hidrológicos y ambientales, los transmite hacia un gateway mediante LoRaWAN y posteriormente hacia los servicios centrales SATC utilizando MQTT y servicios web.
