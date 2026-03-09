@@ -125,11 +125,6 @@ Ejemplo de tópicos utilizados:
 
 El gateway del sistema SATC funciona como intermediario entre la red IoT y la plataforma institucional SATI.
 
-El adaptador implementa:
-
-- cola de mensajes persistente
-- validación de esquema
-- reintentos con backoff exponencial
-- registro de confirmaciones (ACK)
+El adaptador implementa cola de mensajes persistente, validación de esquema, reintentos con backoff exponencial y registro de confirmaciones (ACK)
 
 Esto garantiza que los datos generados por las estaciones sean transmitidos de forma confiable hacia los sistemas institucionales.
