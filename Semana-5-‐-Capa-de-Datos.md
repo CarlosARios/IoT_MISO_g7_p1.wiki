@@ -108,3 +108,62 @@ Entidades con integridad referencial y trazabilidad:
 
 **Métricas clave:**
 - Disponibilidad de estaciones, % de pérdida (esperada 0% por ACK/colas), latencia de ingesta, sin sentidos de sensor–mira, estado de batería y RSSI. 
+
+## 5. Visualización/Organización de los datos
+
+### 5.1 Tipos de datos recolectados
+
+El sistema recolecta tres tipos principales de datos:
+#### Datos de sensores
+
+| Variable | Descripción |
+|---|---|
+| Nivel de agua | Altura del nivel del cauce detectado por sensor ultrasónico |
+| Precipitación | Cantidad de lluvia registrada por el pluviómetro |
+| Nivel de alerta | Estado del sistema (Normal, Amarillo, Rojo) |
+| Batería | Porcentaje de carga del dispositivo |
+| Estado del sensor | Indicadores de salud del sistema |
+
+#### Datos comunitarios
+
+| Variable | Descripción |
+|---|---|
+| Observación visual | Validación manual del nivel de agua |
+| Usuario | Identificación del observador |
+| Fecha y hora | Momento del registro |
+
+#### Datos del sistema
+
+| Variable | Descripción |
+|---|---|
+| ID estación | Identificador único del nodo |
+| Ubicación | Coordenadas geográficas |
+| Estado de conectividad | Calidad de conexión del dispositivo |
+| Eventos | Alarmas o cambios de estado |
+
+---
+
+# 5.2 Modelo de almacenamiento
+
+Los datos recolectados por las estaciones se almacenan en una **base de datos central del SATC**.
+
+Se recomienda un modelo híbrido que permita manejar diferentes tipos de información.
+
+| Tipo de base de datos | Uso |
+|---|---|
+| Base de datos de series de tiempo | Almacenamiento de telemetría |
+| Base de datos relacional | Usuarios, estaciones y eventos |
+| Almacenamiento de logs | Auditoría y mantenimiento |
+
+Este modelo permite analizar **tendencias históricas y facilitar la toma de decisiones**.
+
+---
+
+# 1.3 Flujo de datos
+
+El flujo de información dentro del sistema es el siguiente:
+
+<img width="681" height="281" alt="IoTDiagram drawio" src="https://github.com/user-attachments/assets/3ef22975-7094-4e08-86f9-0964e27da377" />
+
+
+Este flujo permite integrar los **datos comunitarios con el sistema institucional de monitoreo**.
