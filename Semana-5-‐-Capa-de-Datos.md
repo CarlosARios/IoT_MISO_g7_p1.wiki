@@ -143,7 +143,7 @@ El sistema recolecta tres tipos principales de datos:
 
 ---
 
-# 5.2 Modelo de almacenamiento
+### 5.2 Modelo de almacenamiento
 
 Los datos recolectados por las estaciones se almacenan en una **base de datos central del SATC**.
 
@@ -159,7 +159,7 @@ Este modelo permite analizar **tendencias históricas y facilitar la toma de dec
 
 ---
 
-# 1.3 Flujo de datos
+### 5.3 Flujo de datos
 
 El flujo de información dentro del sistema es el siguiente:
 
