@@ -1,6 +1,3 @@
-
-# Capa de Datos – SATC Manizales (Semana 5)
-
 ## 1. Recolección de datos
 **Fuentes:** estaciones IoT comunitarias (sensores de nivel de agua y lluvia) y reportes ciudadanos validados con miras limnimétricas.
 
