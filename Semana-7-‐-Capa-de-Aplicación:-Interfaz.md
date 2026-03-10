@@ -5,8 +5,49 @@ Este documento describe el diseño de la **capa de aplicación** del Sistema de 
 El sistema integra estaciones IoT que recolectan datos hidrológicos y ambientales, los transmite hacia un gateway mediante **LoRaWAN** y posteriormente hacia los servicios centrales del sistema utilizando **MQTT y servicios web**.
 
 ---
+# Visualización de Eventos
 
-# 3. Interfaz
+# 1.1 Procesamiento de eventos
+
+El sistema ejecuta los siguientes procesos.
+
+| Proceso | Descripción |
+|---|---|
+| Ingesta de datos | Recepción de telemetría desde estaciones |
+| Validación | Verificación de integridad y formato |
+| Evaluación de umbrales | Comparación con niveles críticos |
+| Generación de alertas | Activación de alarmas locales y notificaciones |
+| Registro histórico | Almacenamiento de eventos |
+
+---
+
+# 1.2 Evaluación de alertas
+
+El sistema clasifica el riesgo en cuatro niveles.
+
+| Nivel | Descripción | Acción |
+|---|---|---|
+| Normal | Condiciones seguras | Monitoreo continuo |
+| Amarillo | Incremento del nivel del agua | Alerta preventiva |
+| Rojo | Riesgo inminente | Evacuación inmediata |
+
+Cuando se detecta un **nivel rojo**, el sistema envía **notificaciones a las autoridades y a la comunidad**.
+
+---
+
+# 1.3 Servicios de la aplicación
+
+La plataforma ofrece los siguientes servicios.
+
+- Visualización de datos
+- Historial de niveles del agua vs tiempo
+- Gestión de estaciones IoT  
+- Gestión de usuarios comunitarios  
+- Sistema de notificaciones  
+
+---
+
+# 2. Visualización
 
 El tablero de control incluye ayudas visuales que permiten interpretar rápidamente el estado de la quebrada.
 
@@ -109,7 +150,7 @@ Esta visualización es utilizada por:
 
 ---
 
-# 4. Mockup del tablero de control
+# 3. Mockup del tablero de control
 
 El siguiente mockup representa una **vista estática del tablero de control del sistema IoT**.
 
@@ -132,7 +173,7 @@ Estos elementos permiten que los usuarios obtengan una **visión global del sist
 
 ---
 
-# 5. Explicación del diseño del tablero
+# 4. Explicación del diseño del tablero
 
 El diseño del tablero se basa en **principios de buenas prácticas en visualización de datos y diseño de dashboards**.
 
@@ -185,7 +226,7 @@ Esto permite reaccionar rápidamente ante **situaciones de emergencia**.
 
 ---
 
-# 6. Uso de computación de borde / niebla
+# 5. Uso de computación de borde / niebla
 
 El sistema utiliza una arquitectura que combina **computación de borde (edge computing)** y **computación de niebla (fog computing)**.
 
@@ -206,7 +247,7 @@ El gateway comunitario actúa como nodo de niebla y realiza funciones adicionale
 El uso de edge/fog computing permite reducir la latencia de las alertas, mejorar resiliencia ante fallas de red, disminuir tráfico hacia la nube y garantizar operación en zonas rurales
 
 ---
-# 7. Actualización del Canvas IoT
+# 7. Resumen del Canvas IoT
 
 El Canvas IoT sintetiza las decisiones clave tomadas en el diseño del sistema, permitiendo visualizar de manera integrada los actores involucrados, los dispositivos utilizados, la infraestructura de comunicación y los servicios de la aplicación.
 
