@@ -1,6 +1,6 @@
 ## Sistema de Alerta Temprana Comunitario (SATC)
 
-Este documento describe el diseño de la **capa de datos** y la **capa de aplicación** del Sistema de Alerta Temprana Comunitario (SATC) para el monitoreo de crecientes en la cuenca de la quebrada Manizales.
+Este documento describe el diseño de la **capa de aplicación** del Sistema de Alerta Temprana Comunitario (SATC) para el monitoreo de crecientes en la cuenca de la quebrada Manizales.
 
 El sistema integra estaciones IoT que recolectan datos hidrológicos y ambientales, los transmite hacia un gateway mediante **LoRaWAN** y posteriormente hacia los servicios centrales del sistema utilizando **MQTT y servicios web**.
 
@@ -122,7 +122,7 @@ La plataforma ofrece los siguientes servicios.
 
 ---
 
-# 3. Visualización
+# 3. Interfaz
 
 El tablero de control incluye ayudas visuales que permiten interpretar rápidamente el estado de la quebrada.
 
